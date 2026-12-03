@@ -170,14 +170,14 @@ async function postComment(text) {
             method: "POST",
             headers: {
                 ...getSupabaseHeaders(),
-                "Prefer": "return=representation" // 讓伺服器直接回傳剛存好的那筆資料
+                "Prefer": "return=representation"
             },
             body: JSON.stringify({ text })
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
         const [inserted] = await res.json();
-        allComments.unshift(inserted); // 直接插到陣列最前面，畫面立刻出現不用重撈整份！
+        allComments.unshift(inserted);
         currentPage = 1;
         renderComments();
         commentInput.value = "";
@@ -245,14 +245,14 @@ searchForm.addEventListener("submit", (event) => {
 
     const query = searchInput.value;
     if (!query.trim()) {
-        searchError.textContent = "キーワードをにゅうりょくしてください";
+        searchError.textContent = "キーワードを入力してください。";
         searchInput.focus();
         return;
     }
 
     const matched = findRoute(query);
     if (!matched) {
-        searchError.textContent = `該当するスレッドはありません。`;
+        searchError.textContent = "該当するスレッドはありません。";
         return;
     }
 
@@ -265,8 +265,6 @@ searchInput.addEventListener("input", () => {
 
 topLink.addEventListener("click", (event) => {
     event.preventDefault();
-    searchInput.value = "";
-    searchError.textContent = "";
     showPage(homePage);
 });
 
@@ -307,14 +305,14 @@ window.addEventListener("pageshow", (event) => {
 });
 
 window.addEventListener("popstate", () => {
+    closeGuide();
+    closeEggPopup();
     if (window.location.hash === "#tutorial") {
         showPage(tutorialPage);
     } else {
         showPage(homePage);
     }
 });
-
-initGuidePopup();
 
 commentForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -337,5 +335,7 @@ nextPageBtn.addEventListener("click", () => {
         renderComments();
     }
 });
+
+initGuidePopup();
 
 loadComments();

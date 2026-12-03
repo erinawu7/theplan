@@ -3,7 +3,7 @@ const GUIDE_CONFIG = {
     paragraphs: [
         "Well...I'm probably not supposed to tell you this, but... aren't you curious about what a [Real Alien] looks like? Or [How Aliens Travel]? And did you know there's actually an [Alien Affairs Administration (AAA)]?",
         "As for [Persona]... well, I certainly can't stop you from looking it up.",
-        "Happy exploring, Agent! 🫡",
+        "Happy exploring, Agent! 🫡"
     ]
 };
 
@@ -31,8 +31,9 @@ const SEARCH_ROUTES = [
     {
         keywords: ["persona"],
         type: "image",
-        src: "assets/adachi_true.gif"
-    },
+        src: "assets/adachi_true.gif",
+        title: "Persona"
+    }
 ];
 
 const COMMENTS_CONFIG = {
