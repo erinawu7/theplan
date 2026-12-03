@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/P2_loading.png">
+</head>
+
+<body>
+    <section id="home-page">
+        <div class="home-stage">
+            <h1 class="home-logo">
+                <img src="assets/P1_theplan.png" alt="ThePlan">
+            </h1>
+            <nav class="home-nav" aria-label="Primary navigation">
+                <a href="#top" id="top-link">TOP</a>
+                <span class="nav-sep">-</span>
+                <button type="button" id="open-guide-btn" class="link-btn">GUIDE(FAQ)</button>
+            </nav>
+            <form id="search-form" class="search-form">
+                <input
+                    type="text"
+                    id="search-input"
+                    autocomplete="off"
+                    aria-label="Search keyword"
+                >
+                <button type="submit" class="retro-btn search-btn">スレタイ検索</button>
+            </form>
+            <p id="search-error" class="search-error" aria-live="polite"></p>
+        </div>
+    </section>
+    <section id="loading-page" hidden>
+        <img src="assets/P2_loading.png" alt="Loading..." class="loading-spinner">
+    </section>
+    <section id="tutorial-page" hidden>
+        <div class="tutorial-layout">
+            <aside id="sidebar-left" class="tutorial-sidebar sidebar-left" aria-label="Explore">
+                <h2 class="sidebar-heading">探検</h2>
+                <hr class="sidebar-divider">
+                <ul class="sidebar-list">
+                    <li>ニュース速報</li>
+                    <li>ポグモン</li>
+                    <li><button type="button" class="sidebar-link" data-route="persona">ペルソナ4</button></li>
+                    <li>BS2</li>
+                    <li><button type="button" class="sidebar-link" data-route="aaa">ゴブラン入学ガイド</button></li>
+                    <li>フランス観光</li>
+                </ul>
+                <hr class="sidebar-divider">
+                <ul class="sidebar-list">
+                    <li>未来人</li>
+                    <li><button type="button" class="sidebar-link" data-route="real alien">宇宙生命</button></li>
+                    <li>アニメ</li>
+                    <li>漫画サロン</li>
+                    <li>映画</li>
+                    <li>ゲーム</li>
+                    <li><button type="button" class="sidebar-link" data-route="how aliens travel">旅行情報</button></li>
+                    <li>グルメ情報</li>
+                    <li>運輸・交通</li>
+                    <li>麻雀・他</li>
+                    <li>コンサート</li>
+                    <li>
+                        <a
+                            href="https://www.youtube.com/watch?v=zIpf5nzUrn0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="sidebar-link"
+                        >宇宙の序曲</a>
+                    </li>
+                </ul>
+            </aside>
+            <main class="tutorial-main">
+                <div class="tutorial-canvas">
+                    <img
+                        src="assets/P3_mobile.png"
+                        alt="Legit Ali3n Trans4mation - 宇宙人になる方"
+                        class="tutorial-bg"
+                    >
+                    <button
+                        type="button"
+                        id="start-btn"
+                        class="start-hotspot"
+                        aria-label="Start tutorial"
+                    ></button>
+                    <img
+                        src="assets/WEBGIF1.gif"
+                        alt="Girl and alien animation"
+                        class="gif-layer gif-intro"
+                    >
+                    <div id="step-1" class="gif-layer gif-box gif-step1">
+                        <img src="assets/WEBGIF2.gif" alt="STEP 1: Find your team">
+                    </div>
+                    <div class="gif-layer gif-box gif-step2">
+                        <picture>
+                            <source srcset="assets/WEBGIF3.webp" type="image/webp">
+                            <img src="assets/WEBGIF3.gif" alt="STEP 2: Dance together in front of audience!">
+                        </picture>
+                    </div>
+                    <div class="gif-layer gif-box gif-step3">
+                        <picture>
+                            <source srcset="assets/WEBGIF4.webp" type="image/webp">
+                            <img src="assets/WEBGIF4.gif" alt="STEP 3: Becoming an ALIEN!!!">
+                        </picture>
+                    </div>
+                </div>
+                <section id="comments-section" class="comments-section" aria-label="Comments">
+                    <div class="thread-meta">
+                        <div class="thread-meta-top">★1 2008/06/05(木) 00:39:39</div>
+                        <div class="thread-meta-bottom">
+                            <button type="button" id="back-home-btn" class="thread-back-btn" title="TOP に戻る">↩</button>
+                            <span class="thread-id">
+                                💬 <span id="comment-count">0</span> ID:bogie2001
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="comment-bar-title">コメントを投稿する✎</div>
+
+                    <form id="comment-form" class="comment-form">
+                        <textarea
+                            id="comment-input"
+                            class="comment-textarea"
+                            rows="4"
+                            maxlength="300"
+                            placeholder="何か書いてみてね〜"
+                            aria-label="Write a comment"
+                        ></textarea>
+                        <div class="comment-form-actions">
+                            <button type="submit" class="comment-submit-btn">送信 →</button>
+                        </div>
+                    </form>
+
+                    <ul id="comment-list" class="comment-list"></ul>
+
+                    <nav class="comment-pagination" aria-label="Comment pages">
+                        <button type="button" id="prev-page-btn" class="page-btn">戻る</button>
+                        <span id="current-page-num" class="page-num">1</span>
+                        <button type="button" id="next-page-btn" class="page-btn">次へ</button>
+                    </nav>
+                </section>
+            </main>
+            <aside id="sidebar-right" class="tutorial-sidebar sidebar-right" aria-label="News">
+                <div class="news-group">
+                    <h2 class="news-heading">ニュース</h2>
+                    <ul class="news-list">
+                        <li>KUMI39 10月から国内40公演を開催する、キービジュアル公開！</li>
+                        <li>“魔の三角地帯”バミューダ・トライアングルの謎解明か 地下に岩石の巨大な構造物</li>
+                        <li>身長20メートル以上！ニュース映像で流れた「岩手の巨人の骨」の真実</li>
+                        <li>
+                            <button type="button" class="sidebar-link" data-route="real alien">
+                                カリフォルニアのビーチ上空にUFOサーフィンスポットのカメラが捉えた
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="news-group">
+                    <h2 class="news-heading">スポーツ</h2>
+                    <ul class="news-list">
+                        <li>セギノールが150本塁打達成</li>
+                        <li>巨人が若手で台湾遠征計画</li>
+                        <li>打線好調！三菱重工名古屋快勝</li>
+                    </ul>
+                </div>
+
+                <div class="news-group">
+                    <h2 class="news-heading">なんでも</h2>
+                    <ul class="news-list">
+                        <li>五十嵐真貴</li>
+                        <li>哩しれ哄さ小</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </section>
+    <div id="guide-popup" class="popup-overlay" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+            <h2 id="guide-title" class="guide-title"></h2>
+            <div id="guide-body" class="guide-body"></div>
+            <button type="button" id="close-guide-btn" class="retro-btn">閉じる</button>
+        </div>
+    </div>
+    <div id="easter-egg-popup" class="popup-overlay" hidden>
+        <button type="button" id="close-egg-btn" class="egg-close-btn" aria-label="Close">&times</button>
+        <div id="egg-media" class="egg-media"></div>
+    </div>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
