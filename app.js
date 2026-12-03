@@ -102,12 +102,21 @@ function openEggPopup(route) {
         eggMedia.appendChild(video);
     }
 
+    history.pushState({ popup: "egg" }, "", "#egg");
     eggPopup.hidden = false;
 }
 
-function closeEggPopup() {
+function hideEggPopup() {
     eggPopup.hidden = true;
     eggMedia.innerHTML = "";
+}
+
+function closeEggPopup() {
+    if (history.state && history.state.popup === "egg") {
+        history.back();
+    } else {
+        hideEggPopup();
+    }
 }
 
 function triggerRoute(route, returnPage = homePage) {
@@ -269,8 +278,12 @@ topLink.addEventListener("click", (event) => {
 });
 
 backHomeBtn.addEventListener("click", () => {
-    history.pushState(null, "", window.location.pathname);
-    showPage(homePage);
+    if (history.state && history.state.page === "tutorial") {
+        history.back();
+    } else {
+        history.replaceState(null, "", window.location.pathname);
+        showPage(homePage);
+    }
 });
 
 closeEggBtn.addEventListener("click", closeEggPopup);
@@ -306,7 +319,7 @@ window.addEventListener("pageshow", (event) => {
 
 window.addEventListener("popstate", () => {
     closeGuide();
-    closeEggPopup();
+    hideEggPopup();
     if (window.location.hash === "#tutorial") {
         showPage(tutorialPage);
     } else {
