@@ -100,6 +100,7 @@ function openEggPopup(route) {
         video.autoplay = true;
         video.playsInline = true;
         eggMedia.appendChild(video);
+        video.play().catch(() => {});
     }
 
     history.pushState({ popup: "egg" }, "", "#egg");
@@ -166,7 +167,7 @@ async function loadComments() {
         renderComments();
     } catch (err) {
         console.error("Failed to load comments:", err);
-        commentList.innerHTML = `<li class="comment-item">コメントを読み込めませんでした…</li>`;
+        commentList.innerHTML = '<li class="comment-item">コメントを読み込めませんでした…</li>';
     }
 }
 
@@ -244,9 +245,9 @@ guidePopup.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !guidePopup.hidden) {
-        closeGuide();
-    }
+    if (event.key !== "Escape") return;
+    if (!guidePopup.hidden) closeGuide();
+    if (!eggPopup.hidden) closeEggPopup();
 });
 
 searchForm.addEventListener("submit", (event) => {
@@ -311,6 +312,8 @@ tutorialPage.addEventListener("click", (event) => {
 window.addEventListener("pageshow", (event) => {
     if (event.persisted || !loadingPage.hidden) {
         clearTimeout(loadingTimer);
+        closeGuide();
+        hideEggPopup();
         showPage(homePage);
     } else if (!homePage.hidden) {
         searchInput.value = "";
@@ -350,5 +353,4 @@ nextPageBtn.addEventListener("click", () => {
 });
 
 initGuidePopup();
-
 loadComments();
