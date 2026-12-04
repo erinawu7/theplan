@@ -22,16 +22,18 @@
                 <span class="nav-sep">-</span>
                 <button type="button" id="open-guide-btn" class="link-btn">GUIDE(FAQ)</button>
             </nav>
-            <form id="search-form" class="search-form">
-                <input
-                    type="text"
-                    id="search-input"
-                    autocomplete="off"
-                    aria-label="Search keyword"
-                >
-                <button type="submit" class="retro-btn search-btn">スレタイ検索</button>
-            </form>
-            <p id="search-error" class="search-error" aria-live="polite"></p>
+            <div class="search-wrap">
+                <form id="search-form" class="search-form">
+                    <input
+                        type="text"
+                        id="search-input"
+                        autocomplete="off"
+                        aria-label="Search keyword"
+                    >
+                    <button type="submit" class="retro-btn search-btn">スレタイ検索</button>
+                </form>
+                <p id="search-error" class="search-error" aria-live="polite"></p>
+            </div>
         </div>
     </section>
     <section id="loading-page" hidden>
