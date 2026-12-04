@@ -76,7 +76,7 @@ body {
 
 .search-wrap {
     position: relative;
-    width: 64cqw; /* 寬度交給外層 .search-wrap 管 */
+    width: 64cqw;
 }
 
 .search-form {
@@ -98,6 +98,8 @@ body {
     border: 1px solid #888;
     border-radius: 0;
     outline: none;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .search-btn {
@@ -105,14 +107,15 @@ body {
     font-size: clamp(11px, 1.8cqw, 20px);
 }
 
-.search-error {
-    position: absolute;
-    top: calc(100% + 0.8cqw); /* 緊貼在搜尋框正下方，剛好落在搜尋框跟黃雲中間的空位！ */
-    left: 0;
-    right: 0;
-    font-size: clamp(11px, 1.6cqw, 20px);
-    color: #b5342a;
-    text-align: center;
+.search-btn {
+    height: clamp(28px, 4.8cqw, 52px);
+    padding: 0 clamp(8px, 1.4cqw, 16px);
+    font-size: clamp(11px, 1.8cqw, 20px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .retro-btn {
