@@ -39,5 +39,5 @@ const SEARCH_ROUTES = [
 const COMMENTS_CONFIG = {
     supabaseUrl: "https://ggaieassrhvthvpyvobz.supabase.co",
     supabaseKey: "sb_publishable_fvmU8YMpqgrUnwV1u7ey-A_tRMjG7qk",
-    pageSize: 10
+    pageSize: 7
 };
