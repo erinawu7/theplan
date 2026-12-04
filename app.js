@@ -314,7 +314,9 @@ window.addEventListener("pageshow", (event) => {
         clearTimeout(loadingTimer);
         closeGuide();
         hideEggPopup();
-        showPage(homePage);
+        showPage(window.location.hash === "#tutorial" ? tutorialPage : homePage);
+    } else if (window.location.hash === "#tutorial") {
+        showPage(tutorialPage);
     } else if (!homePage.hidden) {
         searchInput.value = "";
     }
