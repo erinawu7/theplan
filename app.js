@@ -131,6 +131,11 @@ function triggerRoute(route, returnPage = homePage) {
             showPage(tutorialPage);
         } else if (route.type === "redirect") {
             window.location.href = route.url;
+            loadingTimer = setTimeout(() => {
+                if (!loadingPage.hidden) {
+                    showPage(returnPage);
+                }
+            }, 1500);
         } else if (route.type === "image" || route.type === "video") {
             showPage(returnPage);
             openEggPopup(route);
@@ -319,6 +324,13 @@ window.addEventListener("pageshow", (event) => {
         showPage(tutorialPage);
     } else if (!homePage.hidden) {
         searchInput.value = "";
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && !loadingPage.hidden) {
+        clearTimeout(loadingTimer);
+        showPage(window.location.hash === "#tutorial" ? tutorialPage : homePage);
     }
 });
 

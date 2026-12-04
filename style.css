@@ -599,7 +599,50 @@ body {
         grid-template-columns: 1fr;
     }
 
+    .tutorial-main {
+        order: 1;
+    }
+
     .tutorial-sidebar {
-        display: none;
+        display: block;
+        padding: 24px 20px;
+        font-size: 0.78rem;
+    }
+
+    .sidebar-left {
+        order: 2;
+        border-top: 2px solid #222222;
+    }
+
+    .sidebar-left .sidebar-divider {
+        width: 100%;
+        margin: 12px 0;
+        opacity: 0.35;
+    }
+
+    .sidebar-left .sidebar-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 14px;
+    }
+
+    .sidebar-left .sidebar-list li {
+        margin: 0;
+    }
+
+    .sidebar-right {
+        order: 3;
+        border-top: 1px dashed rgba(238, 239, 231, 0.25);
+        padding-top: 20px;
+        padding-bottom: 36px;
+    }
+
+    .news-group + .news-group {
+        margin-top: 16px;
+    }
+
+    .news-list li {
+        margin-bottom: 10px;
     }
 }
