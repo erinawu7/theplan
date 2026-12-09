@@ -33,6 +33,22 @@ const SEARCH_ROUTES = [
         type: "image",
         src: "assets/adachi_true.gif",
         title: "Persona"
+    },
+    {
+        keywords: ["icon"],
+        type: "image",
+        src: "assets/Turtle_page.png",
+        title: "Icon"
+    },
+    {
+        keywords: ["cosmic"],
+        type: "redirect",
+        url: "https://www.youtube.com/watch?v=3vsTiUJjd-Q&list=RD3vsTiUJjd-Q&start_radio=1"
+    },
+    {
+        keywords: ["what does alien sound like", "what does alien sound like?"],
+        type: "redirect",
+        url: "https://open.spotify.com/album/1IRP27Q8hYLBMeOQaKGuOd?si=V5A9dcGZRbG1cQ1U-kJ0JA"
     }
 ];
 
