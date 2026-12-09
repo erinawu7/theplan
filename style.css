@@ -348,6 +348,10 @@ body {
     object-fit: contain;
 }
 
+.gif-step1 img {
+    transform: scale(1.9) translate(0, 5%);
+}
+
 .gif-step2 img,
 .gif-step3 img {
     object-position: bottom;
