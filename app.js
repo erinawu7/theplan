@@ -43,7 +43,7 @@ function initGuidePopup() {
     if (Array.isArray(GUIDE_CONFIG.paragraphs)) {
         GUIDE_CONFIG.paragraphs.forEach((text) => {
             const p = document.createElement("p");
-            p.textContent = text;
+            p.innerHTML = text;
             guideBody.appendChild(p);
         });
     } else if (GUIDE_CONFIG.content) {

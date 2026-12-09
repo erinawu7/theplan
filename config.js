@@ -1,9 +1,9 @@
 const GUIDE_CONFIG = {
     title: "GUIDE(FAQ)",
     paragraphs: [
-        "Well...I'm probably not supposed to tell you this, but... aren't you curious about what a [Real Alien] looks like? Or [How Aliens Travel]? And did you know there's actually an [Alien Affairs Administration (AAA)]?",
-        "As for [Persona]... well, I certainly can't stop you from looking it up.",
-        "Happy exploring, Agent! 🫡"
+        "Welcome to The Plan.\nThis place is open for all the <u>icon</u>ic dreamers out there!\nWe have all of the answers to your <u>cosmic</u> questions.\nIncluding <u>How Aliens Travel</u>, How to spot the <u>persona</u> of a <u>Real Alien</u>, <u>What does Alien sound like</u>...\nAnd most importantly..a tutorial of how to become an alien.",
+        "Happy exploring, Agent! 🫡",
+        "Sponsored by <u>Alien Affairs Administration</u> (<u>AAA</u>)"
     ]
 };
 
